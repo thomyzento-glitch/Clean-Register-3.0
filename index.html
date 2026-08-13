@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Clean Register | Supervisión de limpieza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="phone">
+
+  <!-- ======================= LOGIN ======================= -->
+  <section class="screen active" id="screen-login">
+    <div class="login-wrap">
+      <div class="brand-mark brand-mark-toyota">
+        <img
+          src="https://cdn.simpleicons.org/toyota/ffffff"
+          alt="Toyota"
+          width="54"
+          height="54"
+        >
+      </div>
+      <h1 class="brand-title">Clean Register</h1>
+      <p class="brand-sub">Supervisión de limpieza · registro con evidencia fotográfica</p>
+
+      <form class="login-card" id="login-form">
+        <label class="field">
+          <span class="field-label">Empleado</span>
+          <select id="input-empleado" required>
+            <option value="" disabled selected>Seleccioná tu nombre</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Contraseña</span>
+          <div class="pass-wrap">
+            <input id="input-password" type="password" placeholder="••••••" required autocomplete="off">
+            <button type="button" class="pass-toggle" id="toggle-pass" aria-label="Mostrar contraseña">👁</button>
+          </div>
+        </label>
+
+        <p class="login-error" id="login-error" hidden></p>
+
+        <button type="submit" class="btn-primary btn-block">Ingresar</button>
+        <button type="button" class="link-btn" id="forgot-btn">¿Olvidaste tu contraseña?</button>
+      </form>
+
+      <p class="demo-hint">Demo: elegí un empleado y usá la contraseña <strong>1234</strong></p>
+    </div>
+  </section>
+
+  <!-- ======================= INICIO ======================= -->
+  <section class="screen" id="screen-home">
+    <header class="topbar">
+      <button class="icon-btn" id="menu-btn" aria-label="Menú">☰</button>
+      <h2>Inicio</h2>
+      <button class="icon-btn" aria-label="Notificaciones">🔔<span class="dot"></span></button>
+    </header>
+
+    <div class="scroll-area home-scroll">
+      <div class="greeting">
+        <h3>Hola, <span id="home-name">—</span> <span class="wave">👋</span></h3>
+        <p id="home-date" class="muted"></p>
+      </div>
+
+      <div class="section-label home-section-title">Pendientes de hoy</div>
+      <div class="task-list home-task-list" id="home-task-list"></div>
+
+      <div class="home-summary" aria-hidden="true">
+        <span id="stat-asignados">0</span>
+        <span id="stat-realizadas">0</span>
+        <span id="stat-pendientes">0</span>
+        <span id="stat-cumplimiento">0%</span>
+      </div>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-nav="home"><span>⌂</span>Inicio</button>
+      <button class="nav-item nav-center" data-nav="qr" aria-label="Escanear QR"><span class="qr-nav-icon" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" focusable="false"><path fill="currentColor" d="M3 3h10v10H3V3Zm3 3v4h4V6H6Zm13-3h10v10H19V3Zm3 3v4h4V6h-4ZM3 19h10v10H3V19Zm3 3v4h4v-4H6Zm13-3h3v3h-3v-3Zm4 0h3v3h-3v-3Zm-7 4h3v3h-3v-3Zm4 0h3v3h-3v-3Zm4 0h3v6h-3v-6Zm-7 4h3v2h-3v-2Z"/></svg></span></button>
+      <button class="nav-item" data-nav="history"><span>◷</span>Historial</button>
+    </nav>
+  </section>
+
+  <!-- ======================= LISTA DE TAREAS (del primer archivo) ======================= -->
+  <section class="screen" id="screen-tasks">
+    <header class="topbar">
+      <button class="icon-btn" data-back="home" aria-label="Volver">←</button>
+      <h2>Limpiezas de hoy</h2>
+      <button class="icon-btn" aria-label="Notificaciones">🔔</button>
+    </header>
+    <div class="scroll-area">
+      <div class="section-label">Lugares de hoy</div>
+      <div class="task-list" id="task-list"></div>
+    </div>
+    <nav class="bottom-nav">
+      <button class="nav-item" data-nav="home"><span>⌂</span>Inicio</button>
+      <button class="nav-item nav-center" data-nav="qr" aria-label="Escanear QR"><span class="qr-nav-icon" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" focusable="false"><path fill="currentColor" d="M3 3h10v10H3V3Zm3 3v4h4V6H6Zm13-3h10v10H19V3Zm3 3v4h4V6h-4ZM3 19h10v10H3V19Zm3 3v4h4v-4H6Zm13-3h3v3h-3v-3Zm4 0h3v3h-3v-3Zm-7 4h3v3h-3v-3Zm4 0h3v3h-3v-3Zm4 0h3v6h-3v-6Zm-7 4h3v2h-3v-2Z"/></svg></span></button>
+      <button class="nav-item" data-nav="history"><span>◷</span>Historial</button>
+    </nav>
+  </section>
+
+  <!-- ======================= ESCANEAR QR ======================= -->
+  <section class="screen" id="screen-qr"><header class="topbar"><button class="icon-btn" data-back="home">←</button><h2>Escanear QR</h2><button class="icon-btn" id="qr-stop-btn">✕</button></header><div class="qr-body"><p class="qr-instruction">Apuntá la cámara al código QR colocado en el baño para iniciar la tarea correspondiente.</p><div class="qr-scanner-wrap"><div id="qr-reader"></div><div class="qr-corners"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div></div><div id="qr-status" class="qr-status">Preparando cámara…</div><button class="btn-ghost-light" id="fake-scan-btn">🧪 Simular QR de prueba</button><button class="link-btn light" id="manual-code-btn">Ingresar código manual</button></div></section>
+
+  <!-- ======================= CHECKLIST DE LIMPIEZA ======================= -->
+  <section class="screen" id="screen-checklist">
+    <header class="topbar">
+      <button class="icon-btn" data-back="tasks" aria-label="Volver">←</button>
+      <h2>Checklist de limpieza</h2>
+      <button class="icon-btn" aria-label="Notificaciones">🔔</button>
+    </header>
+    <div class="scroll-area checklist-page">
+      <div class="task-header-card">
+        <h3 id="cl-title">—</h3>
+        <p class="muted" id="cl-meta">—</p>
+      </div>
+
+      <div class="section-label" id="cl-photo-label">Fotos del lugar</div>
+      <p class="muted photo-helper">Tomá al menos 2 fotos como evidencia de la limpieza.</p>
+      <div class="photo-grid" id="photo-grid"></div>
+      <label class="photo-add" id="photo-add-btn">
+        <span class="photo-camera" aria-hidden="true">📷</span>
+        <span>Agregar foto</span>
+        <input type="file" id="photo-input" accept="image/*" capture="environment" hidden>
+      </label>
+
+      <div class="section-label observations-label">Observaciones (opcional)</div>
+      <textarea id="cl-observations" class="textarea" placeholder="Escribí alguna observación..."></textarea>
+    </div>
+    <div class="bottom-cta">
+      <button class="btn-primary btn-block" id="finish-btn">Tomar fotos y finalizar</button>
+    </div>
+  </section>
+
+  <!-- ======================= HISTORIAL ======================= -->
+  <section class="screen" id="screen-history">
+    <header class="topbar">
+      <button class="icon-btn" data-back="home" aria-label="Volver">←</button>
+      <h2>Historial</h2>
+      <button class="icon-btn" aria-label="Notificaciones">🔔</button>
+    </header>
+    <div class="scroll-area">
+      <div class="section-label">Limpiezas registradas</div>
+      <div class="activity-list" id="history-list"></div>
+    </div>
+    <nav class="bottom-nav">
+      <button class="nav-item" data-nav="home"><span>⌂</span>Inicio</button>
+      <button class="nav-item nav-center" data-nav="qr" aria-label="Escanear QR"><span class="qr-nav-icon" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" focusable="false"><path fill="currentColor" d="M3 3h10v10H3V3Zm3 3v4h4V6H6Zm13-3h10v10H19V3Zm3 3v4h4V6h-4ZM3 19h10v10H3V19Zm3 3v4h4v-4H6Zm13-3h3v3h-3v-3Zm4 0h3v3h-3v-3Zm-7 4h3v3h-3v-3Zm4 0h3v3h-3v-3Zm4 0h3v6h-3v-6Zm-7 4h3v2h-3v-2Z"/></svg></span></button>
+      <button class="nav-item active" data-nav="history"><span>◷</span>Historial</button>
+    </nav>
+  </section>
+
+  <!-- ======================= PERFIL ======================= -->
+  <section class="screen" id="screen-profile">
+    <header class="topbar">
+      <button class="icon-btn" data-back="home" aria-label="Volver">←</button>
+      <h2>Perfil</h2>
+      <span style="width:36px"></span>
+    </header>
+    <div class="scroll-area profile-body">
+      <div class="profile-avatar" id="profile-avatar">—</div>
+      <h3 id="profile-name">—</h3>
+      <p class="muted" id="profile-role">Personal de limpieza</p>
+
+      <div class="profile-stats">
+        <div><strong id="profile-total">0</strong><span>Limpiezas totales</span></div>
+        <div><strong id="profile-rate">0%</strong><span>Cumplimiento</span></div>
+      </div>
+
+      <button class="btn-ghost btn-block" id="logout-btn">Cerrar sesión</button>
+    </div>
+    <nav class="bottom-nav">
+      <button class="nav-item" data-nav="home"><span>⌂</span>Inicio</button>
+      <button class="nav-item nav-center" data-nav="qr" aria-label="Escanear QR"><span class="qr-nav-icon" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" focusable="false"><path fill="currentColor" d="M3 3h10v10H3V3Zm3 3v4h4V6H6Zm13-3h10v10H19V3Zm3 3v4h4V6h-4ZM3 19h10v10H3V19Zm3 3v4h4v-4H6Zm13-3h3v3h-3v-3Zm4 0h3v3h-3v-3Zm-7 4h3v3h-3v-3Zm4 0h3v3h-3v-3Zm4 0h3v6h-3v-6Zm-7 4h3v2h-3v-2Z"/></svg></span></button>
+      <button class="nav-item" data-nav="history"><span>◷</span>Historial</button>
+    </nav>
+  </section>
+
+  <!-- ======================= LIMPIEZA COMPLETADA ======================= -->
+  <section class="screen" id="screen-done">
+    <header class="topbar">
+      <button class="icon-btn" data-back="tasks" aria-label="Volver">←</button>
+      <h2>Limpieza Completada</h2>
+      <span style="width:36px"></span>
+    </header>
+    <div class="done-body">
+      <div class="done-check">✓</div>
+      <h3>¡Limpieza registrada!</h3>
+      <p class="muted" id="done-title">—</p>
+      <p class="muted" id="done-datetime">—</p>
+
+      <div class="summary-card">
+        <div class="summary-row"><span>Evidencia fotográfica</span><strong id="done-tasks">—</strong></div>
+        <div class="summary-row"><span>Fotos tomadas</span><strong id="done-photos">—</strong></div>
+        <div class="summary-row"><span>Tiempo total</span><strong id="done-time">—</strong></div>
+      </div>
+
+      <button class="btn-primary btn-block" data-nav="history">Ver mi historial</button>
+      <button class="link-btn" data-nav="home">Volver al inicio</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- ======================= MODAL CONFIRMACIÓN ======================= -->
+<div class="modal-overlay" id="confirm-overlay" hidden>
+  <div class="modal-card">
+    <p class="modal-question">¿Deseás completar la tarea?</p>
+    <p class="modal-sub" id="modal-sub"></p>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="confirm-no">No</button>
+      <button class="btn-primary" id="confirm-yes">Sí</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= TOAST ======================= -->
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+<script src="script.js"></script>
+</body>
+</html>
